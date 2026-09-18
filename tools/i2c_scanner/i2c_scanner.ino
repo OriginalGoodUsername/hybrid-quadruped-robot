@@ -1,6 +1,5 @@
-/* -----------------------------------------------------------------------------
+/*
    I2C bus scanner for the Waveshare ESP32-S3-Nano
-   -----------------------------------------------------------------------------
    Purpose:
      Scans every 7-bit I2C address (0x01..0x7E) and prints any device that ACKs.
      Use this to confirm the PCA9685 servo driver is wired correctly before
@@ -20,7 +19,7 @@
      Wire.begin() without arguments uses the selected board's default pins.
      If your wiring uses different GPIOs, uncomment I2C_SDA / I2C_SCL below and
      set them to the GPIO numbers you actually soldered to.
-   ---------------------------------------------------------------------------*/
+   */
 
 #include <Wire.h>
 

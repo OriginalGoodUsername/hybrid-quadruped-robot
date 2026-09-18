@@ -1,6 +1,5 @@
-/* -----------------------------------------------------------------------------
+/*
    Servo centering utility - drive ALL PCA9685 channels to 90 degrees
-   -----------------------------------------------------------------------------
    Purpose:
      Sends every channel of the PCA9685 to the 90 degree (mechanical centre)
      position. Run this before assembling the legs so each servo horn can be
@@ -14,7 +13,7 @@
 
    NOTE: run i2c_scanner first and confirm the PCA9685 shows up (0x40). If your
          board answers on a different address, change PCA9685_ADDR below.
-   ---------------------------------------------------------------------------*/
+   */
 
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>

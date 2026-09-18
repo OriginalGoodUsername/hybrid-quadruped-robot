@@ -1,35 +1,36 @@
 # Hybrid Quadruped Robot
 
-A robot designed and built to walk on four legs and drive on four wheels, using an Arduino Nano ESP32, twelve leg servos, a PCA9685, and two TB6612 motor drivers.
+I designed and built this robot to walk on four legs and drive on four wheels. An Arduino Nano ESP32 controls twelve leg servos through a PCA9685 and four DC wheel motors through two TB6612 drivers.
 
-## Repository status
+My work included the mechanical design, power distribution, servo calibration, adapting the AVR servo update loop to a FreeRTOS task, and integrating wheel control and an ESP-NOW gamepad link. The walking code builds on work by SunFounder, Regis Hsu and Anuchit; their original credits remain in the legacy source.
 
-This release contains hardware bring-up and calibration tools. The current integrated walking/wheeled firmware is on another computer and is not included. These tools are not a complete robot controller.
+<img src="media/1000010254.jpg" alt="Current green hybrid robot resting on a shelf" width="640">
 
-The project work includes adapting legacy AVR gait code to an ESP32 FreeRTOS task, integrating wheel control, and adding an ESP-NOW gamepad link. The older gait sources carry SunFounder, Regis Hsu, and Anuchit attribution. Designing this robot does not imply authorship of the original gait algorithms.
+Current green robot, with the leg assemblies, wheels and wiring visible.
 
-## Available tools
+## Code
 
-| Sketch | Purpose |
+Open each sketch separately in Arduino IDE, keeping its folder and `.ino` filename together.
+
+| Folder | Contents |
 | --- | --- |
-| `tools/i2c_scanner` | Find devices on the I2C bus before connecting the gait controller |
-| `tools/servo_90` | Centre PCA9685 channels before fitting servo horns |
-| `tools/hardware_test` | Command individual servos and bounded motor bursts over serial |
-| `tools/servo_calibration` | Record pulse counts at reference angles and print a calibration table |
+| [firmware/spider_servo_only](firmware/spider_servo_only/) | ESP32 walking port with a FreeRTOS servo task. `CONTROL_MODE` selects ESP-NOW joystick control (default), USB serial commands or automatic walking. Servo-only: no wheel control. |
+| [legacy/avr/spider_robot](legacy/avr/spider_robot/) | Earlier combined walking and wheel sketch, using AVR `FlexiTimer2` and `SerialCommand`. |
+| [tools/i2c_scanner](tools/i2c_scanner/) | Scan the I2C bus for the PCA9685. |
+| [tools/servo_90](tools/servo_90/) | Centre all PCA9685 channels before fitting servo horns. |
+| [tools/hardware_test](tools/hardware_test/) | Test individual servos and bounded motor bursts over serial. |
+| [tools/servo_calibration](tools/servo_calibration/) | Adjust reference-angle pulse counts and print the calibration table. |
 
-The tools use Arduino `Wire`; servo tools also require the Adafruit PWM Servo Driver library. Serial output is 115200 baud. Check the sketch's board and pin definitions against the actual board: the local versions mention both Nano ESP32 and Waveshare ESP32-S3-Nano hardware.
+The ESP32 sketches need the appropriate Arduino board package, `Wire` and, except for the scanner, Adafruit PWM Servo Driver. Joystick mode also needs rtlopez's `espnow-rclink` with `EspNowRcLink/Receiver.h` available. The legacy sketch needs AVR board support, `FlexiTimer2`, `SerialCommand`, `Wire` and Adafruit PWM Servo Driver. Serial speed is 115200 baud for the ESP32 sketches and 9600 for the legacy sketch.
 
-The hardware tester uses motor inputs D2/D3, D4/D5, D6/D7, and D8/D9, with PWM on A0, A1, A3, and A6. Keep servo power separate from ESP32 logic power with a common ground. Lift the robot for wheel tests, and centre unloaded servos before attaching the leg linkages.
+Check each sketch's pin map against the board and wiring; the tools refer to both Nano ESP32 and Waveshare ESP32-S3-Nano boards. Use a separate servo supply with common ground, support the robot for motor tests, and calibrate the inherited pulse table for the fitted servos. The hardware tester's `x` command is processed after blocking motor bursts, so it is not an immediate stop.
 
-The `x` command stops motors when the serial command loop processes it; the motor-burst routine uses blocking delays. It is not a hardware emergency stop.
+## Build photos
 
-## Version notes
+<img src="media/1000010255.jpg" alt="Current green hybrid robot held upright" width="320">
 
-- `SpiderRobotv2` supplied these tools.
-- `spider_robot.ino` still uses AVR `FlexiTimer2`; it is not published as the finished ESP32 port.
-- The servo-only port and the older Wi-Fi controller are incomplete local variants, so they remain outside this release.
-- `code.txt` in the local robot folder contains a drone transmitter sketch and does not belong in this repository.
+Current robot held upright, showing the leg joints and wheels.
 
-The seed calibration table is inherited from the legacy robot code, not a completed calibration for every servo in this build. Upstream calibration provenance is retained in the source comments. Recalibrate for the assembled hardware.
+<img src="media/SpiderRobotV1.png" alt="V1 earlier purple four-legged robot" width="400">
 
-Comment edits were checked for unchanged executable tokens. No hardware or Arduino build was run during publication. Add the working controller, CAD, wiring drawings, and demonstrations when the other computer is available.
+V1: the earlier purple four-legged build.

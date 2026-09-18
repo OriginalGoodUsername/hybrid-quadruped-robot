@@ -1,6 +1,5 @@
-/* -----------------------------------------------------------------------------
+/*
    Hybrid quadruped hardware tester
-   -----------------------------------------------------------------------------
    Interactive serial tool to verify the servos (PCA9685) and the 4 DC motors
    (2x TB6612) on an Arduino Nano ESP32 before running gait code.
    Test one channel at a time with the robot supported.
@@ -15,7 +14,7 @@
      Motor 2: IN1=D6  IN2=D7  PWM=A3
      Motor 3: IN1=D8  IN2=D9  PWM=A6
      Both TB6612 STBY -> 3V3,  VM -> battery+,  VCC -> 3V3,  GND -> common
-   ---------------------------------------------------------------------------*/
+   */
 
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>

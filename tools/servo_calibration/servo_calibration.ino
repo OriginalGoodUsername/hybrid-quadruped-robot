@@ -1,6 +1,5 @@
-/* -----------------------------------------------------------------------------
-   Spiderbot V2 - SERVO CALIBRATION TOOL
-   -----------------------------------------------------------------------------
+/*
+   Spiderbot V2 servo calibration
    Records PCA9685 pulse counts at joint angles -90/-45/0/90/135 degrees.
    Seed values come from the original SunFounder build and must be calibrated
    for this robot. Set each reference angle with a protractor, save its pulse
@@ -16,7 +15,7 @@
    Repeat for each angle a servo uses (see which columns are non -1 for it), for
    all 12 leg servos (0,1,2, 4,5,6, 8,9,10, 12,13,14). Then:
      dump             prints the full s_servos[] array -> paste into the gait code
-   ---------------------------------------------------------------------------*/
+   */
 
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
