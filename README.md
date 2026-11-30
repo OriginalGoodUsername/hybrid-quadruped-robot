@@ -2,7 +2,7 @@
 
 I designed and built a robot that walks on four legs and drives on four wheels. The Arduino Nano ESP32 walking firmware controls twelve leg servos through a PCA9685 and receives gamepad commands over ESP-NOW. The earlier AVR sketch also drives the four wheel motors through two TB6612 drivers.
 
-**Project by Vraj Patel** · Write-up and 3D demo: [originalgoodusername.github.io/projects/spider-robot/](https://originalgoodusername.github.io/projects/spider-robot/)
+**Project by Vraj Patel · Grade 12, semester 2 (2025-26)** · Write-up and 3D demo: [originalgoodusername.github.io/projects/spider-robot/](https://originalgoodusername.github.io/projects/spider-robot/)
 
 <img src="media/1000010254.jpg" alt="Current green hybrid robot resting on a shelf" width="640">
 
@@ -68,6 +68,8 @@ Open each sketch separately in the Arduino IDE, keeping its folder and `.ino` fi
 Use a separate servo supply with a common ground, support the robot for motor tests and calibrate the inherited pulse table for the fitted servos. The hardware tester's `x` command is processed after blocking motor bursts, so it is not an immediate stop.
 
 ## Status
+
+I tested both modes on the robot. It walks on its legs and drives on its wheels in car mode.
 
 - **ESP32 walking firmware:** legs only, with joystick, serial and auto-walk modes.
 - **Wheel drive:** in the legacy AVR sketch; not yet ported to the ESP32 firmware.
