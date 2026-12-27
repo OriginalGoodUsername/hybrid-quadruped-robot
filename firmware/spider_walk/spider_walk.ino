@@ -154,6 +154,7 @@ volatile bool joint_mode = false;
 volatile float joint_mix = 1, joint_step = 0.0125;   // 1.6 s from pose to pose
 float joint_from[4][3], joint_to[4][3];              // thigh degrees below level, knee angle (180 = straight), hip
 float fold_up = 53;                                  // "fold": thighs this far above level while the knees fold
+const float FOLD_LESS[4] = {0, 0, 5, 0};             // the left front thigh servo went limp at 533 us, so that leg folds less
 
 /* Servo output --------------------------------------------------------------*/
 float pulse_for(int ch, float deg)
@@ -638,9 +639,10 @@ float leg_depth(float lean)                            // how far the shin or wh
   return wheel > tip ? wheel : tip;
 }
 
+float fold_top(int leg) { return FOLD_LESS[leg] - fold_up - push; }   // push is for thighs under load, these are not
+
 void glide_in(float knee)
 {
-  const float top = -fold_up - push, lean_in = 180 + top - knee;   // push is for thighs under load, these are not
   const int n = 110, down = 70;                        // 2.2 s for the feet, the body is down after 1.4
   float thigh[4], hip[4], lean[4], depth[4];
   turn_joints(KEEP_ALL, 0.02);                         // read the present angles
@@ -656,7 +658,7 @@ void glide_in(float knee)
     xSemaphoreTake(lock_, portMAX_DELAY);
     for (int leg = 0; leg < 4; leg++)
     {
-      float now = lean[leg] + in * (lean_in - lean[leg]);
+      float top = fold_top(leg), now = lean[leg] + in * (180 + top - knee - lean[leg]);
       float up = (depth[leg] + sink * (SKIM - depth[leg]) - leg_depth(now)) / length_a;
       float t = up <= -1 ? -90 : up >= 1 ? 90 : asin(up) * 180 / pi;
       if (t < top) t = top;
@@ -715,7 +717,7 @@ void stand(void)
     float thigh, knee;
     sit_angles(thigh, knee);
     reset_pose(z_sit);
-    for (int leg = 0; leg < 4; leg++) { joint_from[leg][0] = joint_to[leg][0] = -fold_up - push; joint_from[leg][1] = joint_to[leg][1] = knee; joint_from[leg][2] = joint_to[leg][2] = 45; }
+    for (int leg = 0; leg < 4; leg++) { joint_from[leg][0] = joint_to[leg][0] = fold_top(leg); joint_from[leg][1] = joint_to[leg][1] = knee; joint_from[leg][2] = joint_to[leg][2] = 45; }
     joint_mix = 1;
     joint_mode = true;                                 // each leg wakes up folded, off the floor
     if (!wake(SITTING)) return;

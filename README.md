@@ -85,7 +85,7 @@ Use a separate servo supply with a common ground, support the robot for motor te
 ## Status
 
 - **On the floor:** it stands, walks and turns with the FlySky, drives on its wheels, and changes from car to spider by itself.
-- **Newest change:** the smoother car-to-spider movement passes the computer checks and has not run on the robot yet.
+- **Newest change:** a smoother car-to-spider movement, tested on the robot with its feet in the air, not yet on the floor.
 - **Known limits:** the printed feet slip on smooth wood, and one wheel motor cuts out at times.
 
 ## Credits
